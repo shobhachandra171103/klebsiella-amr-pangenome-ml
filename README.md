@@ -32,11 +32,21 @@ An end-to-end comparative pathogen genomics and interpretable machine learning p
 ### 1. Model & Feature-Space Benchmark (Stratified vs. Clade-Aware CV)
 ![Model Benchmark](results/figures/fig1_model_benchmark.png)
 
+> **How to read Figure 1:** Each bar compares predictive performance (**AUROC**, where `1.00` is perfect and `0.50` is random guessing) between **Canonical 31-mers (blue)** and **ORF Pan-Genome gene families (orange)** across three ML algorithms. The vertical dotted line separates standard random splitting (**Stratified CV**, left) from strict lineage-held-out validation (**Clade-Aware CV**, right). Notice how 31-mers lead for **Ciprofloxacin** (Panel A, driven by point mutations), whereas **ORF Pan-Genome** features remain strong even on completely unseen bacterial clades for **Meropenem** (Panel B, driven by mobile plasmid genes).
+
+---
+
 ### 2. Out-of-Fold ROC Curves Across Validation Regimes
 ![ROC Curves](results/figures/fig2_roc_curves.png)
 
+> **How to read Figure 2:** ROC curves plot **True Positive Rate (Sensitivity)** against **False Positive Rate** for LightGBM—curves hugging the top-left corner indicate stronger diagnostic discrimination. In **Panel D (Meropenem — Clade-Aware CV)**, the red **ORF Pan-Genome curve (AUROC = 0.917)** stays near the top-left while the blue **31-mer curve (AUROC = 0.625)** drops sharply, visually proving that gene-level pan-genome features generalize across unrelated bacterial strains far better than raw k-mers when resistance travels on plasmids.
+
+---
+
 ### 3. Top SHAP Resistance Biomarkers & Cohort Enrichment
 ![SHAP Biomarkers](results/figures/fig3_shap_biomarkers.png)
+
+> **How to read Figure 3:** Horizontal bars rank the top 12 genomic features driving LightGBM resistance predictions based on **mean |SHAP value|** (model impact). **Red bars** indicate sequences enriched in **Resistant (R)** isolates, while **blue bars** indicate sequences enriched in **Susceptible (S)** isolates (for example, wild-type *gyrA*/*parC* sequences lost when resistance mutations occur). Percentages in parentheses show exact feature prevalence across Resistant vs. Susceptible genomes.
 
 ---
 
