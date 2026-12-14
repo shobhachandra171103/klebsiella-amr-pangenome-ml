@@ -28,3 +28,4 @@ env/
 Thumbs.db
 .vscode/
 .idea/
+data/raw_bvbrc_ast.csv
