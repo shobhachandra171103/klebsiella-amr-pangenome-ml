@@ -1,53 +1,62 @@
-# Bacterial AMR Phenotype Prediction from Pan-Genome & Unitig Features
+# Interpretable Pan-Genome & K-mer Machine Learning for Antimicrobial Resistance (AMR) Prediction in *Klebsiella pneumoniae*
 
-An end-to-end, reproducible computational genomics and interpretable machine learning pipeline to predict antibiotic resistance (Resistance **(R)** vs. Susceptible **(S)**) in *Klebsiella pneumoniae* from whole-genome assemblies. 
-
-This project bridges pan-genome reconstruction and core-genome phylogenetics with clade-aware supervised learning, benchmarking data-driven feature discovery against rule-based AMR database lookup (**AMRFinderPlus**).
+An end-to-end comparative pathogen genomics and interpretable machine learning pipeline predicting **Ciprofloxacin** (fluoroquinolone) and **Meropenem** (carbapenem) resistance across **440 quality-controlled *Klebsiella pneumoniae* whole-genome assemblies** curated from BV-BRC.
 
 ---
 
-## 🔬 Biological & Methodological Motivation
-* **Why *Klebsiella pneumoniae*?** A WHO critical-priority pathogen where resistance arises through both **chromosomal point mutations** (e.g., *gyrA*/*parC* in fluoroquinolones) and **horizontal transfer of accessory/plasmid genes** (e.g., *blaKPC*, *blaNDM*, *blaCTX-M* in $\beta$-lactams).
-* **Why Dual Feature Representations?** Combining **pan-genome gene presence/absence** (capturing mobile accessory genes) with **unitigs/k-mers** (capturing core-genome SNPs) enables models to detect both mechanisms.
-* **Why Clade-Aware Validation?** Bacterial populations are clonal; random train/test splits leak strain background and inflate accuracy. This pipeline evaluates models under both **Stratified K-Fold** and **Phylogenetic Cluster-Held-Out (`GroupKFold`)** cross-validation.
+## Key Scientific Findings
+
+1. **Resistance Mechanism Governs Optimal Genomic Representation:**
+   - **Ciprofloxacin (Chromosomal Point-Mutation Driven, e.g., *gyrA*/*parC*):** Canonical 31-mer features outperform gene-level pan-genome presence/absence (`Stratified LightGBM AUROC = 0.983, MCC = 0.855` vs. `ORF Pan-Genome AUROC = 0.963`).
+   - **Meropenem (Mobile Plasmid / Accessory Gene Driven, e.g., *blaKPC*/*blaNDM*/*blaOXA*):** ORF pan-genome protein families dramatically outperform 31-mers under strict lineage-held-out evaluation (`Clade-Aware LightGBM AUROC = 0.917, F1 = 0.881, MCC = 0.785` vs. `31-mer AUROC = 0.625`).
+2. **Clade-Aware Cross-Validation Prevents Clonal Leakage:**
+   - Grouping isolates into **25 hierarchical Jaccard genomic clades** (`GroupKFold`) exposes clonal background overfitting that random `StratifiedKFold` splits mask—demonstrating why pan-genome gene families generalize better across unseen bacterial lineages for plasmid-mediated carbapenem resistance.
 
 ---
 
-## 📊 Key Results & Visual Summary
+## Benchmark Summary (`n = 440` QC-Passed Genomes)
 
-*(Add your generated high-DPI figures into `results/figures/` in Phase 5)*
-
-| Figure | Description |
-| :--- | :--- |
-| `results/figures/fig1_cohort_phylo_amr.png` | Core-genome phylogenetic tree annotated with Ciprofloxacin and Meropenem AST phenotypes |
-| `results/figures/fig2_model_benchmark.png` | ROC & Precision-Recall curves: AMRFinderPlus baseline vs. L1-LogReg, Random Forest & LightGBM |
-| `results/figures/fig3_shap_biomarkers.png` | Top-20 SHAP predictive features categorized into known AMR determinants vs. plasmid/hypothetical genes |
-| `results/figures/fig4_pangenome_cooccurrence.png` | Co-occurrence heatmap of top predictive accessory gene clusters across R vs. S isolates |
-
-### Model Performance Summary (Placeholder — Update in Phase 4)
-| Antibiotic | Validation Split | AMRFinderPlus (F1 / MCC) | L1-LogReg (AUROC / MCC) | Random Forest (AUROC / MCC) | LightGBM (AUROC / MCC) |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Ciprofloxacin** | Stratified 5-Fold | `TBD` | `TBD` | `TBD` | `TBD` |
-| **Ciprofloxacin** | Clade-Aware GroupKFold | `TBD` | `TBD` | `TBD` | `TBD` |
-| **Meropenem** | Stratified 5-Fold | `TBD` | `TBD` | `TBD` | `TBD` |
-| **Meropenem** | Clade-Aware GroupKFold | `TBD` | `TBD` | `TBD` | `TBD` |
+| Antibiotic | Feature Space | Validation Regime | Best Model | AUROC | PR-AUC | F1-Score | MCC |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Ciprofloxacin** (`n=220`) | Canonical 31-mers | Stratified 5-Fold | LightGBM | **0.983** | **0.984** | **0.931** | **0.855** |
+| **Ciprofloxacin** (`n=220`) | Canonical 31-mers | Clade-Aware Group 5-Fold | LightGBM | **0.868** | **0.886** | 0.573 | 0.357 |
+| **Ciprofloxacin** (`n=220`) | ORF Pan-Genome | Clade-Aware Group 5-Fold | L1-LogReg | 0.843 | 0.838 | **0.649** | **0.421** |
+| **Meropenem** (`n=222`) | ORF Pan-Genome | Stratified 5-Fold | LightGBM | **0.932** | **0.934** | **0.860** | **0.712** |
+| **Meropenem** (`n=222`) | ORF Pan-Genome | Clade-Aware Group 5-Fold | LightGBM | **0.917** | **0.941** | **0.881** | **0.785** |
+| **Meropenem** (`n=222`) | Canonical 31-mers | Clade-Aware Group 5-Fold | L1-LogReg | 0.696 | 0.669 | 0.584 | 0.339 |
 
 ---
 
-## 🗂️ Repository Structure
+## Visual Results
+
+### 1. Model & Feature-Space Benchmark (Stratified vs. Clade-Aware CV)
+![Model Benchmark](results/figures/fig1_model_benchmark.png)
+
+### 2. Out-of-Fold ROC Curves Across Validation Regimes
+![ROC Curves](results/figures/fig2_roc_curves.png)
+
+### 3. Top SHAP Resistance Biomarkers & Cohort Enrichment
+![SHAP Biomarkers](results/figures/fig3_shap_biomarkers.png)
+
+---
+
+## Repository Architecture
 
 ```text
-bacterial-amr-genomic-ml/
-├── README.md                  # Research question, pipeline summary, metrics & embedded figures
-├── environment.yml            # Conda environment (biopython, pandas, scikit-learn, lightgbm, shap)
+klebsiella-amr-pangenome-ml/
+├── README.md                        # Project overview, benchmark tables & embedded figures
+├── environment.yml                  # Reproducible Conda environment specification
 ├── data/
-│   ├── metadata_ast.csv       # Curated BV-BRC accessions + R/S phenotypes
-│   └── sample_subset/         # Small 20-genome toy dataset so anyone can run a quick test
+│   ├── metadata_ast.csv             # 440 QC-passed K. pneumoniae genomes & standardized AST labels
+│   └── features/
+│       └── clade_clusters.csv       # 25 hierarchical Jaccard phylogenetic clade assignments
 ├── scripts/
-│   ├── 01_qc_and_filter.py    # Assembly QC + AST phenotype cleaning
-│   ├── 02_pangenome_kmer.sh   # Bakta/Prokka + Panaroo + unitig extraction
-│   ├── 03_phylo_clusters.py   # Mash distance clustering for clade-aware CV splits
-│   ├── 04_train_eval_ml.py    # Stratified vs. Clade-aware ML + AMRFinderPlus benchmark
-│   └── 05_shap_and_plots.R    # Publication-ready ggplot2/ggtree/ComplexHeatmap figures
+│   ├── 01_fetch_and_qc.py           # Parallel BV-BRC REST API retrieval & assembly QC filtering
+│   ├── 02_extract_features.py       # Memory-lean 31-mer sketching, 6-frame ORF pan-genome & clades
+│   ├── 03_train_eval_ml.py          # L1-LogReg, RandomForest, LightGBM & SHAP biomarker extraction
+│   └── 04_plot_figures.py           # Publication-grade 300 DPI multi-panel figure generation
 └── results/
-    └── figures/               # High-DPI PNGs displayed directly in README.md
+    ├── metrics_summary.csv          # Full CV evaluation metrics (AUROC, PR-AUC, F1, BalAcc, MCC)
+    ├── roc_curves.csv               # Out-of-fold ROC curve coordinates
+    ├── top_amr_biomarkers.csv       # Top-20 SHAP features per antibiotic & R/S prevalence
+    └── figures/                     # High-DPI PNGs rendered above
