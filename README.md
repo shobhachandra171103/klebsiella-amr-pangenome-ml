@@ -38,19 +38,16 @@ This project bridges pan-genome reconstruction and core-genome phylogenetics wit
 
 ```text
 bacterial-amr-genomic-ml/
-├── README.md                  # Project overview, pipeline architecture, and results
-├── environment.yml            # Conda environment specification
+├── README.md                  # Research question, pipeline summary, metrics & embedded figures
+├── environment.yml            # Conda environment (biopython, pandas, scikit-learn, lightgbm, shap)
 ├── data/
-│   ├── README.md              # BV-BRC / NCBI download instructions & filtering criteria
-│   ├── metadata_ast.csv       # Curated genome accessions, assembly QC stats & binary AST labels
-│   └── sample_subset/         # Lightweight 20-genome toy dataset for rapid pipeline testing
+│   ├── metadata_ast.csv       # Curated BV-BRC accessions + R/S phenotypes
+│   └── sample_subset/         # Small 20-genome toy dataset so anyone can run a quick test
 ├── scripts/
-│   ├── 01_qc_and_filter.py    # Assembly quality filtering & AST label standardization
-│   ├── 02_pangenome_kmer.sh   # Bakta/Prokka annotation, Panaroo pan-genome & unitig extraction
-│   ├── 03_phylo_clusters.py   # Mash distance matrix & hierarchical clade clustering for GroupKFold
-│   ├── 04_train_eval_ml.py    # Stratified vs. Clade-aware ML training, SHAP & AMRFinderPlus benchmark
-│   └── 05_shap_and_plots.R    # Publication-ready figures (ggplot2, ggtree, ComplexHeatmap)
+│   ├── 01_qc_and_filter.py    # Assembly QC + AST phenotype cleaning
+│   ├── 02_pangenome_kmer.sh   # Bakta/Prokka + Panaroo + unitig extraction
+│   ├── 03_phylo_clusters.py   # Mash distance clustering for clade-aware CV splits
+│   ├── 04_train_eval_ml.py    # Stratified vs. Clade-aware ML + AMRFinderPlus benchmark
+│   └── 05_shap_and_plots.R    # Publication-ready ggplot2/ggtree/ComplexHeatmap figures
 └── results/
-    ├── metrics_summary.csv    # Cross-validation benchmark metrics across models and splits
-    ├── top_amr_features.csv   # Top SHAP features annotated against AMRFinderPlus/CARD
-    └── figures/               # High-resolution PNG outputs
+    └── figures/               # High-DPI PNGs displayed directly in README.md
