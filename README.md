@@ -1,6 +1,6 @@
 # Bacterial AMR Phenotype Prediction from Pan-Genome & Unitig Features
 
-An end-to-end, reproducible computational genomics and interpretable machine learning pipeline to predict antibiotic resistance (**R** vs. **S**) in *Klebsiella pneumoniae* from whole-genome assemblies. 
+An end-to-end, reproducible computational genomics and interpretable machine learning pipeline to predict antibiotic resistance (Resistance**(R)** vs. Susceptible**(S)**) in *Klebsiella pneumoniae* from whole-genome assemblies. 
 
 This project bridges pan-genome reconstruction and core-genome phylogenetics with clade-aware supervised learning, benchmarking data-driven feature discovery against rule-based AMR database lookup (**AMRFinderPlus**).
 
