@@ -1,0 +1,30 @@
+# Raw & large intermediate genomic files (keep data/sample_subset/ tracked)
+data/raw_genomes/
+data/genomes/*.fna
+data/genomes/*.fasta
+data/genomes/*.fa
+data/genomes/*.gz
+data/annotations/
+data/panaroo_out/
+data/amrfinder_out/
+*.gff
+*.gff3
+*.gbk
+*.bam
+*.vcf
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+venv/
+env/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
