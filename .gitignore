@@ -29,3 +29,5 @@ Thumbs.db
 .vscode/
 .idea/
 data/raw_bvbrc_ast.csv
+*.npz
+*_features.txt
