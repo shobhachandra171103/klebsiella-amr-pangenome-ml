@@ -7,7 +7,7 @@ An end-to-end comparative pathogen genomics and interpretable machine learning p
 ## Key Scientific Findings
 
 1. **Resistance Mechanism Governs Optimal Genomic Representation:**
-   - **Ciprofloxacin (Chromosomal Point-Mutation Driven, e.g., *gyrA*/*parC*):** Canonical 31-mer features outperform gene-level pan-genome presence/absence (`Stratified LightGBM AUROC = 0.983, MCC = 0.855` vs. `ORF Pan-Genome AUROC = 0.983`).
+   - **Ciprofloxacin (Chromosomal Point-Mutation Driven, e.g., *gyrA*/*parC*):** Canonical 31-mer features outperform gene-level pan-genome presence/absence (`Stratified LightGBM AUROC = 0.983, MCC = 0.855` vs. `ORF Pan-Genome AUROC = 0.843`).
    - **Meropenem (Mobile Plasmid / Accessory Gene Driven, e.g., *blaKPC*/*blaNDM*/*blaOXA*):** ORF pan-genome protein families dramatically outperform 31-mers under strict lineage-held-out evaluation (`Clade-Aware LightGBM AUROC = 0.917, F1 = 0.881, MCC = 0.785` vs. `31-mer AUROC = 0.696`).
 2. **Clade-Aware Cross-Validation Prevents Clonal Leakage:**
    - Grouping isolates into **25 hierarchical Jaccard genomic clades** (`GroupKFold`) exposes clonal background overfitting that random `StratifiedKFold` splits mask—demonstrating why pan-genome gene families generalize better across unseen bacterial lineages for plasmid-mediated carbapenem resistance.
